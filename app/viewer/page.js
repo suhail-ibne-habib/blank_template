@@ -29,14 +29,19 @@ function ViewerContent() {
         </Link>
       </div>
 
-      <div className="w-full h-screen flex items-center justify-center">
-        <iframe
-          src={url}
-          className="w-[90vw] h-[90vh] md:w-[1280px] md:h-[720px] bg-white border border-zinc-800 shadow-[0_0_50px_rgba(255,255,255,0.1)] rounded-xl overflow-hidden"
-          title="Website Viewer"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        ></iframe>
+      <div className="w-full h-screen flex items-center justify-center overflow-hidden">
+        {/* The wrapper enforces the rounded corners and clips anything outside of it */}
+        <div className="w-[95vw] h-[85vh] md:w-[90vw] md:h-[85vh] 2xl:w-[80vw] 2xl:h-[85vh] bg-white border border-zinc-800 shadow-[0_0_50px_rgba(255,255,255,0.1)] rounded-xl overflow-hidden relative">
+          {/* We make the iframe wider than its container to push the scrollbar out of the visible area! */}
+          <iframe
+            src={url}
+            className="h-full border-none bg-white"
+            style={{ width: "calc(100% + 24px)" }}
+            title="Website Viewer"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          ></iframe>
+        </div>
       </div>
     </div>
   );
